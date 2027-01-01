@@ -8,6 +8,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <base target="_top">
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oj/NpHzPjMkWJepjqFxbTa8trVeylr4ZINfoUyxb1kU=' 'sha256-Wo0sTMoRNjugrYLU7dOSA6eTSVzuO7A0BrA63+C7Wa0=' 'sha256-T4sekRjqhzdBfWCznIGqB3EObPu+rrzU6BUos+Os26s='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src data: https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#F6F2E9">
   <title>기원GO</title>
   <!-- 글꼴: Pretendard(SIL OFL 1.1). 버전 고정 + 무결성(SRI) 검사. 불러오지 못하면 기기 기본 글꼴로 동작 -->
@@ -387,7 +389,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 @keyframes nudgeout{to{opacity:0;transform:translate(-50%,24px)}}
 .hero .hnext .hend{font-size:13.5px;color:#FFF3DF;margin:0 0 10px;line-height:1.5}
 .scene .chnow{font-weight:800;color:var(--green);margin:6px 0 0}
-@media (prefers-reduced-motion:reduce){.pop,.page{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.pop,.page,.wcard.flip{animation:none!important}}
 .nestrow{display:flex;gap:10px;overflow-x:auto;padding-bottom:2px}
 .nestegg{flex:none;width:80px;text-align:center}
 .nestegg div{width:72px;height:72px;margin:0 auto;background:radial-gradient(closest-side,#F6EBD5,transparent);border-radius:50%}
@@ -436,13 +438,11 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 .ptile.me{border-color:rgba(255,213,138,.6);background:rgba(255,213,138,.1)}
 .ptile .part{display:block;width:100%;aspect-ratio:1/1}
 .ptile .part svg{width:100%;height:100%;overflow:hidden}
-.ptile.none .part{opacity:.35;filter:grayscale(1)}
 .ptile b{font-size:14px;font-weight:800;line-height:1.2;margin-top:-2px}
 .ptile .pd{font-size:11px;color:#9FC3B1}
 .ptile .pe{font-size:11.5px;color:#FFD9A3;font-weight:700;line-height:1.3;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .ptile .pn{font-size:10.5px;color:#CFE3D8;margin-top:1px}
 .ptile .mebadge{position:absolute;left:8px;top:8px;font-size:10.5px;font-weight:900;color:#2B1A07;background:#FFD58A;border-radius:6px;padding:0 5px;z-index:1}
-.ptile .fresh{position:absolute;right:9px;top:9px;width:8px;height:8px;border-radius:50%;background:#7EE0A6;box-shadow:0 0 8px #7EE0A6;z-index:1}
 .plazamini .pmrow{display:flex;gap:4px;align-items:flex-end;overflow:hidden}
 .plazamini .pm{flex:1;min-width:0;text-align:center}
 .plazamini .pm span{display:block;width:100%;max-width:56px;aspect-ratio:1/1;margin:0 auto}
@@ -487,11 +487,15 @@ details.fold.mini>summary{background:none;border:0;padding:4px 0;font-size:12.5p
 .tone-gold::before{opacity:1;background:radial-gradient(90% 55% at 50% 30%,rgba(255,213,138,.5),rgba(255,213,138,0) 70%),linear-gradient(180deg,rgba(255,200,120,.3),rgba(0,0,0,0))}
 /* ---- 광장: 오늘의 별 · 받은 온기 · 온기 보내기 ---- */
 .pstars{text-align:center;margin:0 0 10px}
-.pstars .srow{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:300px;margin:0 auto 4px;min-height:4px}
+.pstars .srow{border:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:300px;margin:0 auto 4px;min-height:4px}
 .pstars .srow i{width:13px;height:13px;background:#FFE18C;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);animation:twinkle 3s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
 .pstars span{font-size:11.5px;color:#BFDCCB;font-weight:700}
-.ptile.warm .part{filter:drop-shadow(0 0 10px rgba(255,180,102,.75))}
+.ptile.lit .part{filter:drop-shadow(0 0 10px rgba(255,170,80,.85))}
+.psig{position:absolute;right:6px;top:6px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;z-index:1}
+.psig i,.pkey i{font-style:normal;display:inline-flex;align-items:center}.psig>i>svg{width:20px;height:20px;display:block}
+.psig .hh{gap:2px;font-size:11px;font-weight:800;color:#FFC2CC}.psig .hh svg,.pkey svg{width:14px;height:14px;display:block}
+.pkey{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 12px;margin-top:4px}.pkey>span{display:inline-flex;align-items:center;gap:3px;font-weight:600!important}
 .btn.cheer{margin-top:14px;background:linear-gradient(180deg,#FFB466,#EE8A3A);color:#fff;border:0;width:100%;max-width:280px}
 .btn.cheer.sent{background:rgba(255,255,255,.12);color:#FFE2B8;box-shadow:none}
 .sart.warmed{animation:warmed 1.6s ease-out}
@@ -574,6 +578,25 @@ details.fold.mini>summary{background:none;border:0;padding:4px 0;font-size:12.5p
 .jbtn b{display:block;font-size:15px;font-weight:900}.jbtn span{display:block;font-size:11.5px;font-weight:600;margin-top:1px}
 .jbtn.hope{border-color:#C4D7F5;background:#F1F6FF;color:#23508F}.jbtn.joined{border-color:#F0D595;background:#FFF6DF;color:#6E4700}
 .jbtn.hope.on{border-color:#23508F;background:#23508F;color:#fff}.jbtn.joined.on{border-color:#E9A62B;background:#FFD27A;color:#5A3900}
+/* 주간 재미 */
+.wrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.wmini{border:0;border-radius:18px;padding:14px;text-align:left;min-height:92px;display:flex;flex-direction:column;gap:5px;color:#fff;min-width:0}
+.wmini.draw{background:linear-gradient(150deg,#5B4B9A,#3B2F6E)}.wmini.story{background:linear-gradient(150deg,#D98338,#A8551D)}
+.wmini b{font-size:15.5px;font-weight:900}.wmini span{font-size:12.5px;line-height:1.45;font-weight:600;opacity:.95;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.wcard{width:min(250px,76%);aspect-ratio:5/7;margin:6px auto 0;border-radius:24px;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 38%,#7D6BC4,#3B2F6E 72%);color:#fff;box-shadow:0 16px 30px -14px rgba(40,28,90,.6);border:5px solid #fff;box-sizing:border-box;cursor:pointer}
+.wcard.open{background:linear-gradient(170deg,#FFFDF6,#FBEFD6);color:var(--ink,#1d2b24);cursor:default}
+.wcard.flip{animation:wflip .55s ease-out}
+@keyframes wflip{from{transform:rotateY(90deg) scale(.94)}to{transform:none}}
+.wback div{width:120px;height:120px;margin:0 auto 6px}.wback svg{width:100%;height:100%}.wback b{font-size:16px}
+.wface{padding:18px}.wface p{font-size:20px;font-weight:800;line-height:1.5;margin:14px 0 0;word-break:keep-all}
+.wk{font-size:12.5px;font-weight:800;color:#8A5A1C}.wface .wk{background:#FFE3A6;border-radius:99px;padding:3px 12px}
+.wstory{border-radius:22px;padding:20px 18px;background:linear-gradient(170deg,#FFFDF6,#FBEFD6);border:1px solid #EFDDB6}
+.wstory h2{font-size:20px;margin:4px 0 12px;word-break:keep-all}
+.wkinds{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.wkinds span{background:#fff;border-radius:99px;padding:5px 12px;font-size:13.5px;font-weight:700}.wkinds b{color:var(--green)}
+.wl{font-size:14px;font-weight:700;margin-top:8px}
+.whatch{display:flex;align-items:center;gap:8px;margin-top:8px}.whatch span{width:48px;height:48px}.whatch svg{width:100%;height:100%}
+.wstory blockquote{margin:10px 0 0;padding:10px 12px;background:rgba(255,255,255,.75);border-radius:14px;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere}.wstory blockquote span{display:block;font-size:11.5px;color:var(--faint);font-weight:700}
+.wstory .thumbs{margin-top:10px}
 .jnote{margin:10px 2px 0;font-size:12.5px;line-height:1.55;color:var(--sub)}
 .megrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 6px}
 .megg{text-align:center;min-width:0}
@@ -623,7 +646,9 @@ html[data-theme] .hero,html[data-theme] .plaza,html[data-theme] .scene{backgroun
 [data-tone=light] .hdone,[data-tone=light] .hero .hcheer{background:rgba(255,255,255,.86);color:var(--t-ac);border-color:#fff}
 [data-tone=light] .ptile{background:rgba(255,255,255,.8);border-color:#fff}
 [data-tone=light] .ptile.me{background:#fff;border-color:#F0A94A}
-[data-tone=light] .ptile .fresh{background:#1FA35F;box-shadow:none}
+[data-tone=light] .psig .hh{color:#B3324C}
+[data-tone=light] .pkey>span{color:var(--t-ink)}
+[data-tone=light] .pkey{background:rgba(255,255,255,.82);border-radius:12px;padding:3px 12px;width:fit-content;margin:4px auto 0}
 [data-tone=light] .pgroup{color:var(--t-ink);background:rgba(255,255,255,.78);border-radius:99px;padding:3px 12px;width:fit-content}
 [data-tone=light] .plaza .psum>*,[data-tone=light] .scene .sname b,[data-tone=light] .scene .skind,[data-tone=light] .scene .slevel{text-shadow:0 0 5px #fff,0 0 5px #fff,0 0 10px #fff}
 [data-tone=light] .pstars>span,[data-tone=light] .scene .smsg,[data-tone=light] .scene .skind,[data-tone=light] .scene .cnote{background:rgba(255,255,255,.82);border-radius:12px;padding:3px 12px;display:inline-block}
@@ -640,7 +665,7 @@ html[data-theme] .hero,html[data-theme] .plaza,html[data-theme] .scene{backgroun
 .themes button[aria-pressed=true] i{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
 .themes button[aria-pressed=true]{color:var(--green)}
 /* 광장: 화면 밖의 알은 그리지 않는다(보이는 모습은 같음). 온기 받은 알은 빛이 칸 밖으로 번지므로 뺀다 */
-.ptile:not(.warm){content-visibility:auto;contain-intrinsic-size:auto 160px}
+.ptile:not(.lit){content-visibility:auto;contain-intrinsic-size:auto 160px}
 .pf.many>b{display:block;margin:0 0 2px}
 .pside.me .pf b{color:var(--green)}
 .pf .pl{padding:4px 0 4px 10px;border-left:2px solid rgba(122,74,30,.22);margin-top:4px}
@@ -965,6 +990,7 @@ function applyTheme(k) {
   <script>
 /* 구글 밖에서 여는 화면: google.script.run 과 똑같이 쓰되 fetch로 부른다. 쿠키(구글 계정)는 보내지 않는다. */
 (function () {
+  if (window.top !== window.self) { document.documentElement.style.display = 'none'; throw new Error('다른 사이트 안에서는 열 수 없어요'); }
   var APP = "https://script.google.com/macros/s/AKfycby7ioH8jArJ_4iKiBRYGbNJwGbM0cb_ZVrQoKVKcArFkQ_A_QIgNFv2xCX006dBqYX25w/exec";
   function runner(ok, fail) {
     return {
@@ -994,7 +1020,7 @@ function applyTheme(k) {
 
 const S = { token: null, me: null, tab: 'home', boot: null, today: null, photoCache: new Map() };
 const $app = document.getElementById('app');
-const APP_VERSION = '1246-바깥화면'; // 고칠 때마다 올린다: 적용됐는지 '내 정보'에서 확인
+const APP_VERSION = '1248-주간재미'; // 고칠 때마다 올린다: 적용됐는지 '내 정보'에서 확인
 const TOKEN_KEY = 'jc_token', ORG_KEY = 'jc_org', HOME_KEY = 'jc_home_v2'; // 지난 홈 화면(앱 버전이 같을 때만 다시 씀)
 
 /* ---------- 저장소(세션 토큰만. PIN은 저장하지 않음) ---------- */
@@ -1107,6 +1133,7 @@ function memoClear() { memo.clear(); }
 /** Code.gs와 Index.html 중 한쪽만 새 버전으로 배포됐을 때: 이상한 오류 대신 무엇을 하면 되는지 알려 준다(한 번만) */
 function versionMismatch(serverV) {
   if (S.verWarned) return;
+  if (window.GIWON_WEB && parseInt(APP_VERSION, 10) > parseInt(serverV, 10)) return; // 바깥 화면이 먼저 새로워진 동안에는 조용히
   S.verWarned = true;
   const web = window.GIWON_WEB; // 바깥 화면(깃허브 페이지): 회원은 다시 열기만 하면 된다
   const box = h('div', { class: 'notice', role: 'alert', style: 'position:fixed;left:12px;right:12px;top:12px;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.18)' },
@@ -1179,6 +1206,8 @@ async function busy(btn, fn) {
 const ICON = {
   leaf: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19l7-7"/></svg>',
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  fire: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2C13 6 18 8.5 18 14.5A6 6 0 0 1 6 14.5C6 11.5 8 10 8.500 7.500C10 8.500 10.500 9.500 10.700 10.800C12.500 8.500 13 5.500 12.500 2Z" fill="#FF8A2B"/><path d="M12.200 12C13 14 15 14.800 15 17A3 3 0 0 1 9 17C9 15 11.500 14.500 12.200 12Z" fill="#FFE08A"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S4 15.500 4 9.800A4.300 4.300 0 0 1 12 7.500A4.300 4.300 0 0 1 20 9.800C20 15.500 12 20.500 12 20.500Z" fill="#FF8FA3"/></svg>',
   pray: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 16.6 12 21 12 21z"/></svg>',
   flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',
   pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
@@ -1998,7 +2027,7 @@ async function shareCard(g) {
     const svg = eggSvg(g.egg_type, 4).replace('<svg ', '<svg width="760" height="760" ');
     const img = await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
     x.drawImage(img, (W - 760) / 2, 170, 760, 760);
-    const F = (w, px) => w + ' ' + px + 'px Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+    const F = (w, px) => w + ' ' + px + 'px "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
     x.textAlign = 'center'; x.fillStyle = '#A9D3BC'; x.font = F(800, 34); x.fillText('기원GO · 알을 깨고 나왔어요', W / 2, 120);
     x.fillStyle = '#fff'; x.font = F(900, 84); x.fillText(eggTitle(g), W / 2, 1010);
     x.fillStyle = '#FFD58A'; x.font = F(800, 40); x.fillText((g.egg_label || eggLabelOf(g.egg_type)) + '의 알 · ' + creatureOf(g.egg_type), W / 2, 1075);
@@ -2297,11 +2326,17 @@ SCREENS.home = async (page) => {
       h('div', { class: 'tiny faint' }, (c.target_type === 'prayer' ? '내 기원' : '내 기록') + (c.target ? ' · ' + c.target : ''))))) : null;
   // 고를 스피치·실천 자료가 아직 없으면 '이번 주 실천' 카드는 숨긴다(눌러도 할 게 없음)
   const hasWeekly = !!(w.content || (d.studies || []).length || sa.length);
-  fill(page, hero, commentCard, prayerCard, cta, plazaCard, hasWeekly ? weeklyCard : null, studies, bookCard);
+  const wsub = h('span');
+  const drawWsub = () => { const v = weekDraw().now; wsub.textContent = v ? WEEK_CARDS[v.id][1] : '가볍게 한 장 뽑아 볼까요?'; };
+  drawWsub();
+  const weekRow = h('div', { class: 'wrow' },
+    h('button', { class: 'wmini draw', onclick: () => openWeekCard(drawWsub) }, h('b', null, '이번 주 카드'), wsub),
+    h('button', { class: 'wmini story', onclick: () => openWeekStory() }, h('b', null, '이번 주 이야기'), h('span', null, '나의 한 주를 한 장으로')));
+  fill(page, hero, commentCard, prayerCard, cta, weekRow, plazaCard, hasWeekly ? weeklyCard : null, studies, bookCard);
   prefetchTabs().then(() => call('plaza.mini')).then((p) => {
     const others = p.members;
     const row = plazaCard.querySelector('.pmrow');
-    clear(row).append(...(others.length ? others.map((m) => h('div', { class: 'pm' }, h('span', { svg: eggSvg(m.egg_type, m.level, { bare: true }) }), h('b', null, m.name)))
+    clear(row).append(...(others.length ? others.map((m) => h('div', { class: 'pm' }, h('span', { svg: m.egg_type ? eggSvg(m.egg_type, m.level, { bare: true }) : nestSvg({ bare: true }) }), h('b', null, m.name)))
       : [h('p', { class: 'muted small', style: 'margin:0' }, '동지들의 알이 여기에 모여요.')]),
       p.total > others.length ? h('div', { class: 'pm more' }, '+' + (p.total - others.length)) : '');
   }).catch(() => {});
@@ -2321,6 +2356,142 @@ SCREENS.home = async (page) => {
     setTimeout(() => { if (S.tab === 'home' && document.querySelector('.hero') && !document.querySelector('.celebrate, .hatchshow')) nudge(nextTodo(g)); }, leveled ? 2600 : after ? 400 : 900);
   }
 };
+
+/* ---------- 주간 재미(v1.23 6차): 카드 뽑기 · 이번 주 이야기 · 주간 소식 카드 ---------- */
+/** 운영자가 검수한 문구만(2026-12). 번호는 바꾸지 않는다. go = 그 일을 하는 화면 */
+const goPlaza = ['광장으로 가기', () => go('plaza')];
+const WEEK_CARDS = [
+  ['기원', '벗의 이름을 떠올리며 1분만 더 창제해 보기'],
+  ['기원', '내 기원문을 소리 내어 한 번 읽어 보기'],
+  ['기원', '오늘은 벗의 가족까지 함께 기원하기'],
+  ['기원', '광장에서 동지 한 사람의 기원을 읽고 함께 기원하기', goPlaza],
+  ['연락', '"잘 지내?" 한마디 먼저 보내기'],
+  ['연락', '오래 연락 못 한 사람 한 명 떠올려 보기'],
+  ['연락', '벗이 좋아하는 것 하나 기억해 두기'],
+  ['연락', '고마웠던 일 하나를 짧게 전하기'],
+  ['만남·격려', '만나면 내 말보다 벗의 이야기를 더 많이 듣기'],
+  ['만남·격려', '벗의 좋은 점 하나를 말로 전하기'],
+  ['만남·격려', '따뜻한 차 한 잔 같이 하기'],
+  ['만남·격려', '힘들어 보이는 사람에게 "괜찮아?" 물어보기'],
+  ['함께', '동지 한 사람에게 응원 댓글 남기기', goPlaza],
+  ['함께', '광장에서 동지의 알에 온기 보내기', goPlaza],
+  ['함께', '이번 주 회합에서 처음 보는 분께 먼저 인사하기'],
+  ['나 자신', '오늘 잘한 일 하나를 스스로 칭찬하기'],
+  ['나 자신', '하루 10분 일찍 일어나 보기'],
+  ['나 자신', '미뤄 둔 작은 일 하나 끝내기'],
+  ['나 자신', '가족에게 "고마워" 한마디 하기'],
+  ['나 자신', '벗에게 마음 편지 한 줄 써 보기']
+];
+function mondayOf(ymd) { const d = new Date(ymd + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); }
+let weekDrawMem = null; // 저장이 안 되는 브라우저에서는 이 화면을 여는 동안만
+const weekDrawKey = () => 'jc_wcard_' + (S.me ? S.me.member_id : '');
+/** 이번 주에 뽑은 카드(없으면 null). 이 기기에만 남고 서버·다른 회원은 모른다 */
+function weekDraw() {
+  let v = weekDrawMem;
+  try { v = JSON.parse(store.get(weekDrawKey())) || v; } catch (e) { /* 깨진 값은 없는 것으로 */ }
+  if (!v || v.who !== weekDrawKey() || !WEEK_CARDS[v.id]) return { last: -1, now: null };
+  return v.week === mondayOf(todayKST()) ? { last: v.id, now: v } : { last: v.id, now: null };
+}
+function drawWeekCard(again) {
+  const d = weekDraw();
+  let id = Math.floor(Math.random() * (WEEK_CARDS.length - (d.last >= 0 ? 1 : 0)));
+  if (d.last >= 0 && id >= d.last) id++; // 바로 전 카드는 다시 나오지 않게
+  weekDrawMem = { who: weekDrawKey(), week: mondayOf(todayKST()), id: id, again: !!again };
+  store.set(weekDrawKey(), JSON.stringify(weekDrawMem));
+  return weekDrawMem;
+}
+function openWeekCard(onChange) {
+  const box = h('div');
+  const close = openSheet('이번 주 카드', box);
+  const draw = (flip) => {
+    const v = weekDraw().now;
+    const c = v && WEEK_CARDS[v.id];
+    const turn = (again) => { drawWeekCard(again); draw(true); if (onChange) onChange(); };
+    const face = h('div', { class: 'wface' }, c ? [h('span', { class: 'wk' }, c[0]), h('p', null, c[1])] : null);
+    const back = h('div', { class: 'wback' }, h('div', { svg: eggSvg('star', 0, { bare: true }) }), h('b', null, '눌러서 뒤집기'));
+    fill(box,
+      h('div', { class: 'wcard' + (c ? ' open' : '') + (flip ? ' flip' : ''), role: c ? null : 'button', tabindex: c ? null : '0', 'aria-label': c ? null : '카드 뒤집기', onclick: c ? null : () => turn(false) }, c ? face : back),
+      c && c[2] ? h('button', { class: 'btn warm block', style: 'margin-top:14px', onclick: () => { close(); c[2][1](); } }, c[2][0]) : null,
+      c && !v.again ? h('button', { class: 'btn soft block', style: 'margin-top:8px', onclick: () => turn(true) }, '한 번만 다시 뽑기') : null,
+      h('p', { class: 'tiny faint', style: 'text-align:center;margin:12px 8px 4px' }, '하지 않아도 괜찮아요. 기록이나 알 Lv에 세지 않고, 나에게만 보여요. 월요일에 새 카드를 뽑을 수 있어요.'));
+  };
+  draw(false);
+}
+const weekLabel = (d) => md(d.start) + ' ~ ' + md(d.end);
+/** 이번 주/지난주를 고르는 창 */
+function weekSheet(title, action, back, render) {
+  const box = h('div');
+  let seq = 0;
+  const load = async (b) => {
+    const my = ++seq;
+    fill(box, h('div', { class: 'empty' }, h('span', { class: 'spin', style: 'display:inline-block' })));
+    try { const d = await call(action, { back: b }); const el = await render(d); if (my === seq) fill(box, el); }
+    catch (e) { if (my === seq) fill(box, h('div', { class: 'empty' }, e.message || '불러오지 못했어요.')); }
+  };
+  openSheet(title, h('div', null, h('div', { style: 'margin-bottom:12px' }, pills([[0, '이번 주'], [1, '지난주']], back, load).el), box));
+  load(back);
+}
+function openWeekStory() {
+  weekSheet('이번 주 이야기', 'week.story', 0, (d) => {
+    const line = (t) => h('div', { class: 'wl' }, t);
+    const got = d.total || d.hatched.length || d.comments || d.cheers;
+    return h('div', null, h('div', { class: 'wstory' },
+      h('div', { class: 'wk' }, weekLabel(d)),
+      h('h2', null, d.total ? (d.back ? '지난주' : '이번 주') + '를 이렇게 보냈어요' : got ? '함께한 마음이 도착했어요' : d.back ? '쉬어 간 한 주였어요' : '아직 비어 있는 한 장이에요'),
+      d.kinds.length ? h('div', { class: 'wkinds' }, d.kinds.map((k) => h('span', null, k.label + ' ', h('b', null, k.count)))) : null,
+      d.friends.length ? line('함께한 벗 · ' + d.friends.join(', ')) : null,
+      d.hatched.map((e) => h('div', { class: 'whatch' }, h('span', { svg: eggSvg(e.egg_type, 4, { bare: true }) }), h('b', null, '「' + e.egg_name + '」' + ' 부화'))),
+      d.lines.map((x) => h('blockquote', null, h('span', null, md(x.date) + ' · ' + x.kind_label), x.text)),
+      d.photos.length ? h('div', { class: 'thumbs' }, d.photos.map((p) => h('div', { class: 'thumb', onclick: () => viewPhoto(p) }, photoThumb(p.photo_id)))) : null,
+      d.comments ? line('동지들의 댓글 ' + d.comments + '개를 받았어요') : null,
+      d.cheers ? line('동지들이 온기를 ' + d.cheers + '번 보내 줬어요') : null,
+      got ? null : h('p', { class: 'muted small', style: 'margin:6px 0 0' }, d.back ? '쉬어 가도 괜찮아요. 알은 그대로 기다리고 있어요.' : '기록을 남기면 이곳에 한 주의 이야기로 모여요.')),
+    h('p', { class: 'tiny faint', style: 'text-align:center;margin:12px 8px 4px' }, '이 한 장은 나에게만 보여요.'));
+  });
+}
+/** 앱 운영자: 카톡방에 올릴 그림. 숫자만 있고 이름·소속·절복 수는 없다 */
+function openWeekNews() {
+  const early = (new Date(todayKST() + 'T00:00:00Z').getUTCDay() + 6) % 7 < 2; // 월·화에는 지난주 소식을 먼저
+  weekSheet('주간 소식 카드', 'admin.weekNews', early ? 1 : 0, async (d) => {
+    const items = d.items.filter((x) => x.count > 0);
+    if (!items.length) return h('div', { class: 'card empty' }, emptyArt(), '이 주에는 아직 담을 숫자가 없어요.');
+    const W = 1080, H = 1350, cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const x = cv.getContext('2d'), F = (w, px) => w + ' ' + px + 'px "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+    try { await Promise.race([document.fonts.load(F(800, 40), '기원GO 주간 소식 이번 지난주, 우리가 함께한 마음 번개 0123456789~·' + items.map((t) => t.label).join('')), new Promise((ok) => setTimeout(ok, 1500))]); } catch (e) { /* 기기 글꼴로 */ }
+    const bg = x.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#1E5641'); bg.addColorStop(.6, '#123A2C'); bg.addColorStop(1, '#0B261D');
+    x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    const glow = x.createRadialGradient(W / 2, 480, 30, W / 2, 480, 430);
+    glow.addColorStop(0, 'rgba(255,226,160,.35)'); glow.addColorStop(1, 'rgba(255,226,160,0)');
+    x.fillStyle = glow; x.fillRect(0, 0, W, H);
+    const pic = async (type, lv, px, cx, cy) => {
+      const svg = eggSvg(type, lv).replace('<svg ', '<svg width="' + px + '" height="' + px + '" ');
+      const im = await new Promise((ok, no) => { const m = new Image(); m.onload = () => ok(m); m.onerror = no; m.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+      x.drawImage(im, cx - px / 2, cy - px / 2, px, px);
+    };
+    await pic('sky', 1, 300, 250, 500); await pic('forest', 1, 300, 830, 500); await pic('sun', 2, 420, 540, 470);
+    x.textAlign = 'center';
+    x.fillStyle = '#A9D3BC'; x.font = F(800, 36); x.fillText('기원GO 주간 소식 · ' + weekLabel(d), W / 2, 120);
+    x.fillStyle = '#fff'; x.font = F(900, 72); x.fillText((d.back ? '지난주' : '이번 주') + ', 우리가 함께한 마음', W / 2, 220);
+    const top = 720, gap = items.length > 4 ? 92 : 104;
+    items.forEach((it, i) => {
+      const y = top + i * gap;
+      x.fillStyle = 'rgba(255,255,255,.09)'; x.beginPath(); if (x.roundRect) x.roundRect(130, y, W - 260, gap - 16, 26); else x.rect(130, y, W - 260, gap - 16); x.fill();
+      const mid = y + (gap - 16) / 2 + 15;
+      x.textAlign = 'left'; x.fillStyle = '#E4F1EA'; x.font = F(800, 42); x.fillText(it.label, 180, mid);
+      x.textAlign = 'right'; x.fillStyle = '#FFD58A'; x.font = F(900, 50); x.fillText(it.count.toLocaleString('ko-KR') + (it.key === 'hatched' ? '개' : '번'), W - 180, mid + 2);
+    });
+    x.textAlign = 'center'; x.fillStyle = '#9FC3B1'; x.font = F(700, 32); x.fillText('기원에서 시작해, 한 권의 이야기로.', W / 2, 1275);
+    const url = cv.toDataURL('image/png');
+    const blob = await new Promise((ok) => cv.toBlob(ok, 'image/png'));
+    const file = blob && typeof File === 'function' ? new File([blob], 'giwongo-week.png', { type: 'image/png' }) : null;
+    return h('div', null, h('img', { class: 'cardimg', src: url, alt: '주간 소식 카드: ' + items.map((i) => i.label + ' ' + i.count).join(', ') }),
+      h('p', { class: 'tiny muted', style: 'text-align:center;margin:8px 0 12px' }, '이미지를 길게 눌러 저장한 뒤 카톡방에 올려 주세요. 이름과 소속은 들어가지 않아요.'),
+      file && navigator.canShare && navigator.canShare({ files: [file] }) ? h('button', { class: 'btn warm block', onclick: () => navigator.share({ files: [file], title: '기원GO 주간 소식' }).catch(() => {}) }, '공유하기') : null,
+      h('a', { class: 'btn soft block', href: url, download: 'giwongo-week.png', style: 'text-decoration:none;margin-top:8px' }, '이미지로 저장'));
+  });
+}
 
 /** 시즌 마일스톤: D-50·D-30·D-10·완주마다 둥지 하늘이 바뀐다(모두가 같은 변화를 봄) */
 function seasonTone(s) {
@@ -2412,27 +2583,29 @@ function openComments(type, id, onCount) {
 
 SCREENS.plaza = async (page) => {
   const d = await call('plaza', grpReq());
-  const tile = (m) => h('button', { class: 'ptile' + (m.member_id === d.me ? ' me' : '') + (m.egg_type ? '' : ' none') + (m.warm ? ' warm' : ''), type: 'button', onclick: () => openMember(m.member_id) },
+  const tile = (m) => h('button', { class: 'ptile' + (m.member_id === d.me ? ' me' : '') + (m.nest ? ' nest' : '') + (m.lit ? ' lit' : ''), type: 'button', onclick: () => openMember(m.member_id) },
     m.member_id === d.me ? h('span', { class: 'mebadge' }, '나') : null,
-    m.recent ? h('span', { class: 'fresh', title: '최근 7일 기록' }) : null,
-    h('span', { class: 'part bob', style: 'animation-delay:' + (Math.random() * 2).toFixed(2) + 's', svg: m.egg_type ? eggSvg(m.egg_type, m.level) : eggSvg('sun', 0) }),
+    m.lit || m.warm ? h('span', { class: 'psig' }, m.lit ? h('i', { role: 'img', 'aria-label': '오늘 창제했어요', svg: ICON.fire }) : null,
+      m.warm ? h('i', { class: 'hh', role: 'img', 'aria-label': '오늘 받은 응원 ' + m.warm + '번' }, h('span', { svg: ICON.heart }), m.warm) : null) : null,
+    h('span', { class: 'part bob', style: 'animation-delay:' + (Math.random() * 2).toFixed(2) + 's', svg: m.egg_type ? eggSvg(m.egg_type, m.level) : nestSvg() }),
     joinChip(m), h('b', null, m.name), h('span', { class: 'pd' }, withDept(m.district, m.dept_label)),
-    h('span', { class: 'pe' }, m.egg_type ? (m.egg_name || m.egg_label) + ' · Lv.' + (m.level + 1) : '알 고르는 중'),
+    h('span', { class: 'pe' }, m.egg_type ? (m.egg_name || m.egg_label) + ' · Lv.' + (m.level + 1) : '둥지 · 벗 정하는 중'),
     moreEggs('pn more', '', m.more, m.more_join),
     moreEggs('pn', '부화완료 ', m.hatched_count - (m.hatched ? 1 : 0), m.hatched_join));
   // 지부·지구별로 묶어서
   const groups = [];
   d.members.forEach((m) => { const k = orgText(m); let g = groups[groups.length - 1]; if (!g || g.k !== k) groups.push(g = { k: k, list: [] }); g.list.push(m); });
-  const total = d.members.length, hatched = d.members.reduce((a, m) => a + m.hatched_count, 0);
+  const total = d.members.length, nests = d.members.filter((m) => m.nest).length, hatched = d.members.reduce((a, m) => a + m.hatched_count, 0);
   fill(page,
     h('div', { class: 'h1' }, '광장'),
     h('p', { class: 'lead' }, '동지들의 알을 구경하고, 기원과 기록에 응원을 남겨요.'),
     groupFilters(() => go('plaza')),
     h('section', { class: 'plaza' + (S.toneCls ? ' ' + S.toneCls : '') },
-      h('div', { class: 'psum' }, h('b', null, total + '명'), h('span', null, '이 함께 알을 품고 있어요' + (hatched ? ' · 부화 ' + hatched : ''))),
+      h('div', { class: 'psum' }, h('b', null, total + '명'), h('span', null, '이 함께하고 있어요' + (nests ? ' · 둥지 ' + nests : '') + (hatched ? ' · 부화 ' + hatched : ''))),
       h('div', { class: 'pstars', 'aria-label': '오늘 창제를 기록한 동지 ' + (d.stars || 0) + '명' },
         h('div', { class: 'srow', 'aria-hidden': 'true' }, Array.from({ length: Math.min(d.stars || 0, 40) }, (_, i) => h('i', { style: 'animation-delay:' + ((i * 0.37) % 3).toFixed(2) + 's' }))),
-        h('span', null, d.stars ? '오늘 ' + d.stars + '개의 별이 켜졌어요 · 창제를 기록하면 별 하나' : '오늘 첫 창제를 기록하면 별이 하나 켜져요')),
+        h('span', null, d.stars ? '오늘 ' + d.stars + '명이 창제했어요' : '오늘 첫 창제의 불을 켜 주세요'),
+        h('div', { class: 'pkey' }, h('span', null, h('i', { svg: ICON.fire }), '오늘 창제를 기록'), h('span', null, h('i', { svg: ICON.heart }), '오늘 받은 응원'))),
       groups.length ? groups.map((g) => [h('div', { class: 'pgroup' }, g.k), h('div', { class: 'pgrid' }, g.list.map(tile))]) : h('p', { class: 'empty' }, grpEmpty('아직 아무도 없어요.', () => go('plaza')))));
 };
 
@@ -2463,9 +2636,10 @@ async function openMember(id) {
   const g = d.growth, m = d.member;
   fill(box,
     h('div', { class: 'scene' },
-      h('div', { class: 'sart bob', svg: g.egg_type ? eggSvg(g.egg_type, g.level) : eggSvg('sun', 0) }),
+      h('div', { class: 'sart bob', svg: g.egg_type ? eggSvg(g.egg_type, g.level) : nestSvg() }),
       h('div', { class: 'sname' }, h('b', null, m.name)),
-      h('div', { class: 'skind' }, withDept(orgText(m), m.dept_label) + (g.egg_type ? ' · ' + eggTitle(g) + ' (' + (g.egg_label || eggLabelOf(g.egg_type)) + '의 알)' : '')),
+      h('div', { class: 'skind' }, withDept(orgText(m), m.dept_label) + (g.egg_type ? ' · ' + eggTitle(g) + ' (' + (g.egg_label || eggLabelOf(g.egg_type)) + '의 알)' : ' · 둥지')),
+      g.egg_type ? null : h('div', { class: 'skind' }, '함께할 벗을 정하고 있어요'),
       g.egg_type && g.egg_friend ? h('div', { class: 'skind' }, '함께하는 벗 · ' + friendName(g.egg_friend)) : null,
       joinChip(g),
       g.egg_type ? [h('div', { class: 'slevel' }, h('span', { class: 'lv' }, 'Lv.' + (g.level + 1)), g.label), pips(g.level, g.steps.length)] : null,
@@ -3384,6 +3558,7 @@ ADMIN.config = async (page, head) => {
       d.config_url ? h('a', { class: 'btn soft block', href: d.config_url, target: '_blank', rel: 'noopener noreferrer', style: 'text-decoration:none;margin-bottom:8px' }, '설정 파일 열기') : null,
       h('button', { class: 'btn soft block', style: 'margin-bottom:8px', onclick: () => orgAdminSheet() }, '소속 관리 (권·지역·지부·지구)'),
       h('button', { class: 'btn soft block', style: 'margin-bottom:8px', onclick: () => joinsSheet() }, '희망 절복 · 완전 절복 보기'),
+      h('button', { class: 'btn soft block', style: 'margin-bottom:8px', onclick: () => openWeekNews() }, '주간 소식 카드 만들기'),
       syncBtn, h('div', { class: 'sp' }), result),
     joinCard(d.join),
     h('section', { class: 'card' }, h('h3', null, '기원문 추출'), expBtn, expOut),
