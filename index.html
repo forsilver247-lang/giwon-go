@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <base target="_top">
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oj/NpHzPjMkWJepjqFxbTa8trVeylr4ZINfoUyxb1kU=' 'sha256-Wo0sTMoRNjugrYLU7dOSA6eTSVzuO7A0BrA63+C7Wa0=' 'sha256-T4sekRjqhzdBfWCznIGqB3EObPu+rrzU6BUos+Os26s='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src data: https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oj/NpHzPjMkWJepjqFxbTa8trVeylr4ZINfoUyxb1kU=' 'sha256-Wo0sTMoRNjugrYLU7dOSA6eTSVzuO7A0BrA63+C7Wa0=' 'sha256-so3soI85g8/zFVAEak9HFi1sHOlPrrIVQj6lP6hwTT0='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src data: https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#F6F2E9">
   <title>기원GO</title>
@@ -1020,7 +1020,7 @@ function applyTheme(k) {
 
 const S = { token: null, me: null, tab: 'home', boot: null, today: null, photoCache: new Map() };
 const $app = document.getElementById('app');
-const APP_VERSION = '1248-주간재미'; // 고칠 때마다 올린다: 적용됐는지 '내 정보'에서 확인
+const APP_VERSION = '1249-보안'; // 고칠 때마다 올린다: 적용됐는지 '내 정보'에서 확인
 const TOKEN_KEY = 'jc_token', ORG_KEY = 'jc_org', HOME_KEY = 'jc_home_v2'; // 지난 홈 화면(앱 버전이 같을 때만 다시 씀)
 
 /* ---------- 저장소(세션 토큰만. PIN은 저장하지 않음) ---------- */
