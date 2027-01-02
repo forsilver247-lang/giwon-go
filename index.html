@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <base target="_top">
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oj/NpHzPjMkWJepjqFxbTa8trVeylr4ZINfoUyxb1kU=' 'sha256-Wo0sTMoRNjugrYLU7dOSA6eTSVzuO7A0BrA63+C7Wa0=' 'sha256-so3soI85g8/zFVAEak9HFi1sHOlPrrIVQj6lP6hwTT0='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src data: https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oj/NpHzPjMkWJepjqFxbTa8trVeylr4ZINfoUyxb1kU=' 'sha256-Wo0sTMoRNjugrYLU7dOSA6eTSVzuO7A0BrA63+C7Wa0=' 'sha256-MMdJXSSsT9fGx5LO89PUSkstmkFOb4kV/mnAJMCVqxo='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src data: https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#F6F2E9">
   <title>기원GO</title>
@@ -1020,7 +1020,7 @@ function applyTheme(k) {
 
 const S = { token: null, me: null, tab: 'home', boot: null, today: null, photoCache: new Map() };
 const $app = document.getElementById('app');
-const APP_VERSION = '1249-보안'; // 고칠 때마다 올린다: 적용됐는지 '내 정보'에서 확인
+const APP_VERSION = '1250-입장안내'; // 고칠 때마다 올린다: 적용됐는지 '내 정보'에서 확인
 const TOKEN_KEY = 'jc_token', ORG_KEY = 'jc_org', HOME_KEY = 'jc_home_v2'; // 지난 홈 화면(앱 버전이 같을 때만 다시 씀)
 
 /* ---------- 저장소(세션 토큰만. PIN은 저장하지 않음) ---------- */
@@ -1541,7 +1541,7 @@ function joinSheet(info, orgId, pinTyped) {
     };
     const pinA = pinBox('새 PIN');
     const pinB = pinBox('PIN 한 번 더');
-    const code = h('input', { class: 'input', 'aria-label': '입장 코드', placeholder: '초대받은 카톡방 공지에 있어요', autocomplete: 'off', autocapitalize: 'off', maxlength: 20 });
+    const code = h('input', { class: 'input', 'aria-label': '입장 코드', placeholder: '안내받은 코드', autocomplete: 'off', autocapitalize: 'off', maxlength: 20 });
     const dept = pills(DEPTS, '');
     const msg = h('div', { class: 'notice', style: 'display:none' });
     const fields = h('div');
@@ -1556,7 +1556,7 @@ function joinSheet(info, orgId, pinTyped) {
     const close = openSheet('처음 오셨나요?', h('div', null,
       h('p', { style: 'margin:0 2px 6px;font-size:17px' }, h('b', null, info.district + ' · ' + info.name), '님으로 시작해요.'),
       h('p', { class: 'muted small', style: 'margin:0 2px 14px' }, '이름이 맞는지 확인해 주세요. 지금 정한 숫자 4자리가 앞으로 나의 PIN이에요. 이미 쓰고 있었다면 「다시 확인」을 눌러 지구·이름을 다시 봐 주세요.'),
-      info.need_code ? field('입장 코드', code) : null, field('나의 부서', dept.el, '처음 한 번만 고를 수 있어요.'), fields, msg, go1,
+      info.need_code ? field('입장 코드', code, '모르면 소속 청년부 간부나 권 남자부장에게 문의하세요.') : null, field('나의 부서', dept.el, '처음 한 번만 고를 수 있어요.'), fields, msg, go1,
       h('button', { class: 'btn ghost block', style: 'margin-top:8px', onclick: () => close() }, '다시 확인')),
       { onClose: () => { if (!done) resolve(null); } });
     draw();
@@ -3592,7 +3592,7 @@ function joinCard(j) {
   btn.addEventListener('click', () => busy(btn, async () => {
     const r = await call('admin.joinSettings', { code: code.value, contact: contact.value });
     code.value = r.code; contact.value = r.contact; show(r); S.boot = null;
-    toast(r.code ? '저장했어요. 카톡방 공지에 코드를 알려 주세요.' : '저장했어요.');
+    toast(r.code ? '저장했어요. 청년부 간부와 권 남자부장에게 코드를 알려 주세요.' : '저장했어요.');
   }));
   return h('section', { class: 'card' }, h('h3', null, '입장 코드 · PIN 문의처'), state,
     field('입장 코드', code, '4글자 이상. 이미 가입한 회원에게는 묻지 않아요. 언제든 바꿀 수 있어요.'),
